@@ -1,0 +1,352 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: 'Fira Code', 'JetBrains Mono', monospace;
+}
+
+#canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.editor-overlay {
+  position: fixed;
+  top: 76px;
+  right: 20px;
+  width: 500px;
+  max-width: calc(100% - 40px);
+  max-height: calc(100% - 96px);
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  z-index: 100;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.editor-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-20px);
+}
+
+.editor-overlay.inactive {
+  background: rgba(0, 0, 0, 0.4);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.editor-overlay.inactive .editor-header {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.editor-overlay.inactive .editor-hint {
+  opacity: 0.5;
+}
+
+.editor-overlay.dragging {
+  transition: none;
+  user-select: none;
+}
+
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px 8px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: move;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.editor-header:active {
+  cursor: grabbing;
+}
+
+.editor-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.5px;
+}
+
+.editor-header-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.editor-btn {
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.editor-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #fff;
+}
+
+.editor-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.editor-btn .expand-icon {
+  display: none;
+}
+
+.editor-overlay.collapsed .editor-btn .collapse-icon {
+  display: none;
+}
+
+.editor-overlay.collapsed .editor-btn .expand-icon {
+  display: block;
+}
+
+.editor-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: max-height 0.25s ease;
+}
+
+.editor-overlay.collapsed .editor-content {
+  max-height: 0;
+  overflow: hidden;
+}
+
+.editor-overlay.collapsed .resize-handle {
+  display: none;
+}
+
+.editor-overlay.collapsed {
+  height: auto !important;
+}
+
+#editor {
+  flex: 1;
+  overflow: auto;
+  padding: 16px;
+  min-height: 200px;
+}
+
+.resize-handle {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  z-index: 10;
+}
+
+.resize-tl { top: 0; left: 0; cursor: nw-resize; }
+.resize-tr { top: 0; right: 0; cursor: ne-resize; }
+.resize-bl { bottom: 0; left: 0; cursor: sw-resize; }
+.resize-br { bottom: 0; right: 0; cursor: se-resize; }
+
+.editor-overlay.resizing {
+  transition: none;
+  user-select: none;
+}
+
+.editor-overlay.resizing .editor-content {
+  transition: none;
+}
+
+#editor .cm-editor {
+  height: 100%;
+  background: transparent;
+}
+
+#editor .cm-content {
+  font-family: 'Fira Code', 'JetBrains Mono', monospace;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#editor .cm-gutters {
+  background: transparent;
+  border: none;
+}
+
+#editor .cm-activeLineGutter,
+#editor .cm-activeLine {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.editor-hint {
+  padding: 8px 16px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.controls-bar {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 150;
+}
+
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 16px;
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+}
+
+.volume-icon {
+  width: 20px;
+  height: 20px;
+  color: rgba(255, 255, 255, 0.7);
+  flex-shrink: 0;
+}
+
+.volume-slider {
+  width: 100px;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.volume-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.play-btn {
+  width: 44px;
+  height: 44px;
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(10px);
+}
+
+.play-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.play-btn:active {
+  transform: scale(0.95);
+}
+
+.play-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.play-btn .pause-icon {
+  display: none;
+}
+
+.play-btn.playing .play-icon {
+  display: none;
+}
+
+.play-btn.playing .pause-icon {
+  display: block;
+}
+
+/* CodeMirror theme overrides */
+.cm-focused {
+  outline: none !important;
+}
+
+.cm-scroller {
+  font-family: 'Fira Code', 'JetBrains Mono', monospace !important;
+}
+
+.cm-line {
+  color: #e0e0e0;
+}
+
+/* Syntax highlighting for DSL */
+.cm-keyword { color: #ff79c6; }
+.cm-number { color: #bd93f9; }
+.cm-string { color: #f1fa8c; }
+.cm-comment { color: #6272a4; }
+.cm-operator { color: #ff79c6; }
+.cm-variableName { color: #8be9fd; }
+
+/* Strudel realtime highlight */
+.strudel-highlight {
+  background: rgba(255, 121, 198, 0.6) !important;
+  box-shadow: 0 0 8px rgba(255, 121, 198, 0.5);
+  border-radius: 2px;
+  animation: strudel-fade 500ms ease-out forwards;
+}
+
+@keyframes strudel-fade {
+  0% {
+    background: rgba(255, 121, 198, 0.7);
+    box-shadow: 0 0 12px rgba(255, 121, 198, 0.7);
+  }
+  100% {
+    background: rgba(255, 121, 198, 0);
+    box-shadow: 0 0 0 rgba(255, 121, 198, 0);
+  }
+}

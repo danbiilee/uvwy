@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UVWY</title>
+    <link rel="stylesheet" href="/styles/main.css" />
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+    <div id="editor-container" class="editor-overlay">
+      <div class="editor-header" id="editor-header">
+        <span class="editor-title">UVWY</span>
+        <div class="editor-header-actions">
+          <button id="collapse-btn" class="editor-btn" aria-label="Collapse/Expand">
+            <svg class="collapse-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/>
+            </svg>
+            <svg class="expand-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="editor-content" class="editor-content">
+        <div id="editor"></div>
+        <div class="editor-hint">Cmd/Ctrl+E toggle | Cmd/Ctrl+Enter evaluate | Space play/pause</div>
+      </div>
+      <div class="resize-handle resize-tl" data-resize="tl"></div>
+      <div class="resize-handle resize-tr" data-resize="tr"></div>
+      <div class="resize-handle resize-bl" data-resize="bl"></div>
+      <div class="resize-handle resize-br" data-resize="br"></div>
+    </div>
+    <div class="controls-bar">
+      <div class="volume-control">
+        <svg class="volume-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+        </svg>
+        <input type="range" id="volume-slider" class="volume-slider" min="0" max="100" value="50" />
+      </div>
+      <button id="play-btn" class="play-btn" aria-label="Play/Pause">
+        <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+        <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+        </svg>
+      </button>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
